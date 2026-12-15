@@ -72,6 +72,45 @@
 #dash-root .more .idea{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--color-bg);color:var(--color-fg)}
 #dash-root .more a{color:var(--color-fg);text-decoration:underline}
 #dash-root .empty{color:var(--color-fg-muted);padding:20px;text-align:center}
+#dash-root{position:relative}
+#dash-root .note{font-size:11px;color:var(--color-fg-muted);margin:8px 0 0}
+#dash-root .tip{position:absolute;z-index:20;pointer-events:none;max-width:290px;background:#0B0E18;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.4;box-shadow:0 8px 24px rgba(0,0,0,.5);opacity:0;transition:opacity .12s}
+#dash-root .tip.on{opacity:1}
+#dash-root .tip b{display:block;font-size:12.5px;margin-bottom:3px}
+#dash-root .tip .tl2{color:var(--color-fg-muted);margin-top:3px;overflow-wrap:anywhere}
+#dash-root .cols{display:flex;align-items:stretch;gap:4px;height:130px;position:relative;border-bottom:1px solid #474747;padding-top:16px}
+#dash-root .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:default;min-width:0;position:relative}
+#dash-root .col .cb{width:100%;max-width:34px;background:#4D8DFF;border-radius:4px 4px 0 0;transition:height .6s cubic-bezier(.2,.8,.2,1)}
+#dash-root .col.zero .cb{background:#303544;height:2px!important;border-radius:1px}
+#dash-root .col:hover .cb{filter:brightness(1.18)}
+#dash-root .col .cv{position:absolute;font-size:10.5px;font-weight:600;color:var(--color-fg)}
+#dash-root .xl{display:flex;gap:4px;margin-top:5px}
+#dash-root .xl span{flex:1;text-align:center;font-size:10px;color:var(--color-fg-muted);min-width:0;font-variant-numeric:tabular-nums}
+#dash-root .xl span.wk{color:var(--color-fg);font-weight:600}
+#dash-root .hm{display:grid;grid-template-columns:96px repeat(7,minmax(40px,1fr));gap:3px;overflow-x:auto;font-size:11px}
+#dash-root .hm .hh{color:var(--color-fg-muted);font-weight:600;text-align:center;padding:0 2px 4px;line-height:1.2;align-self:end}
+@media(max-width:640px){#dash-root .hm{grid-template-columns:78px repeat(7,56px);font-size:10px}#dash-root .hm .hh{font-size:10px}}
+#dash-root .hm .rh{color:var(--color-fg);font-weight:600;display:flex;align-items:center;font-size:12px}
+#dash-root .hm .cell{height:34px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:13px;cursor:default;font-variant-numeric:tabular-nums}
+#dash-root .hm .cell.gap{border:1.5px dashed rgba(231,102,36,.75);color:#e76624;font-size:11px;font-weight:600}
+#dash-root .hm .cell.na{background:transparent;color:#3A4052}
+#dash-root .hm .cell:not(.na):hover{outline:2px solid var(--color-fg);outline-offset:-2px}
+#dash-root .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--color-fg-muted);margin:0 0 10px}
+#dash-root .lg span{display:flex;align-items:center;gap:6px}
+#dash-root .lg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+#dash-root .sb{margin-bottom:11px}
+#dash-root .sb .top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px}
+#dash-root .sb .stk{display:flex;gap:2px;height:16px}
+#dash-root .sb .seg2{height:100%;border-radius:4px;min-width:3px;cursor:default;transition:filter .1s}
+#dash-root .sb .seg2:hover{filter:brightness(1.2)}
+#dash-root .kg{margin-bottom:12px}
+#dash-root .kg .kh{font-size:11px;font-weight:600;color:var(--color-fg-muted);letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+#dash-root .kr{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr) 52px;align-items:center;gap:8px;margin-bottom:5px;font-size:12.5px;cursor:default}
+#dash-root .kr .kn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dash-root .kr .kt{height:10px;border-radius:5px;background:var(--color-bg)}
+#dash-root .kr .kf{height:100%;border-radius:0 4px 4px 0;background:#8B6CFF;width:0;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+#dash-root .kr .kv{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#dash-root .kr:hover .kf{filter:brightness(1.2)}
 @media(max-width:640px){#dash-root .lt{font-size:28px}#dash-root .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}#dash-root .g{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div id="dash-root">
@@ -81,7 +120,10 @@
     <section class="card wide"><h2>At a glance</h2><div class="kpis" id="kpis"></div></section>
     <section class="card"><h2>What we're tracking</h2><div class="donut" id="donut"></div></section>
     <section class="card"><h2>Coverage by market</h2><div class="bars" id="bars"></div></section>
-    <section class="card wide"><h2>Timeline · last 14 days</h2><div class="tl" id="tl"></div></section>
+    <section class="card wide"><h2>News flow · items published per day, last 14 days</h2><div id="tl"></div></section>
+    <section class="card wide"><h2>Coverage map · items by market and section</h2><div class="hm" id="hm"></div><p class="note">Darker blue means more items. A dashed orange "gap" means nothing on file for that market and section yet.</p></section>
+    <section class="card"><h2>How fresh is each market</h2><div class="lg" id="frlg"></div><div id="fresh"></div></section>
+    <section class="card"><h2>Top KOLs · follower reach</h2><div id="kolchart"></div><p class="note">Follower counts as reported by each ranking. Ranking months differ by country.</p></section>
   </div>
   <section class="card wide" style="margin-top:10px"><h2>Trends by country</h2><div class="buckets" id="buckets"></div></section>
   <section class="card wide" style="margin-top:10px"><h2>Top KOLs by country</h2><div class="buckets" id="kols"></div></section>
@@ -94,9 +136,34 @@
   var COL = {"Consumer and retail": "#4D8DFF", "Market trends": "#7FB0FF", "Creative and AI": "#C9B8FF", "Top KOLs": "#8B6CFF", "Competitor watch": "#FFA43A", "Social trends": "#5EE0C4", "Inspiration": "#34D399"};
   var ICO = {"Consumer and retail": "C", "Market trends": "◎", "Creative and AI": "✦", "Top KOLs": "★", "Competitor watch": "!", "Social trends": "#", "Inspiration": "★"};
   var MK = ["Malaysia", "Thailand", "Singapore", "Australia"];
-  var WIN_END = Date.UTC(2026, 9, 14), WIN_START = Date.UTC(2026, 8, 30);
+  var DAY = 864e5;
+  var KL = new Date(Date.now() + 8 * 36e5);
+  var WIN_END = Date.UTC(KL.getUTCFullYear(), KL.getUTCMonth(), KL.getUTCDate()), WIN_START = WIN_END - 13 * DAY;
+  var SHORT = {"Consumer and retail": "Consumer", "Market trends": "Market", "Creative and AI": "Creative & AI", "Top KOLs": "KOLs", "Competitor watch": "Competitor", "Social trends": "Social", "Inspiration": "Inspiration"};
+  var FRESH = [["Top news", "#e76624", "Top news this week"], ["Local news", "#4D8DFF", "Local news, last 14 days"], ["Latest ranking", "#00a888", "KOL ranking"], ["Background", "#4A5266", "Background, older"]];
   var active = "All";
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+
+  // Shared hover / focus tooltip. Text only (textContent), never HTML from the data.
+  var root = document.getElementById("dash-root");
+  var tip = el("div", "tip"); tip.setAttribute("role", "tooltip"); root.appendChild(tip);
+  function tipPlace(x, y) {
+    var R = root.getBoundingClientRect();
+    var left = x - R.left + 14, top = y - R.top + 14;
+    if (left + tip.offsetWidth > R.width - 8) left = Math.max(8, x - R.left - tip.offsetWidth - 14);
+    tip.style.left = left + "px"; tip.style.top = top + "px";
+  }
+  function tipFill(title, lines) { tip.textContent = ""; tip.appendChild(el("b", null, title)); lines.forEach(function (l) { tip.appendChild(el("div", "tl2", l)); }); tip.classList.add("on"); }
+  function bindTip(node, title, lines) {
+    node.tabIndex = 0; node.setAttribute("aria-label", title + ". " + lines.join(". "));
+    node.addEventListener("mouseenter", function (e) { tipFill(title, lines); tipPlace(e.clientX, e.clientY); });
+    node.addEventListener("mousemove", function (e) { tipPlace(e.clientX, e.clientY); });
+    node.addEventListener("mouseleave", function () { tip.classList.remove("on"); });
+    node.addEventListener("focus", function () { var b = node.getBoundingClientRect(); tipFill(title, lines); tipPlace(b.left + b.width / 2, b.bottom); });
+    node.addEventListener("blur", function () { tip.classList.remove("on"); });
+  }
+  function isFresh(r) { var t = dayMs(r.date); return t !== null && t >= WIN_START && t <= WIN_END && !/^Background/.test(r.date_status || ""); }
+  function byDateDesc(a, b) { return String(b.date || "").localeCompare(String(a.date || "")); }
   function safeUrl(u) { return /^https?:\/\//i.test(String(u || "")) ? String(u) : ""; }
   function dayMs(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? Date.UTC(+m[1], +m[2] - 1, +m[3]) : null; }
   function fmt(ms) { var d = new Date(ms); return d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()]; }
@@ -130,7 +197,7 @@
     document.getElementById("sub").textContent = total + " items · Malaysia, Thailand, Singapore, Australia";
 
     // KPIs
-    [[total, "Items in window", "#4D8DFF"], [counts["Competitor watch"], "Competitor moves", "#FFA43A"], [counts["Inspiration"], "Ideas to borrow", "#4D8DFF"], [linked, "With source link", "#5EE0C4"]].forEach(function (k) {
+    [[rows.filter(isFresh).length, "New in last 14 days", "#4D8DFF"], [counts["Competitor watch"], "Competitor moves", "#FFA43A"], [counts["Inspiration"], "Ideas to borrow", "#4D8DFF"], [linked, "With source link", "#5EE0C4"]].forEach(function (k) {
       var t = el("div", "kpi"); t.style.background = k[2];
       t.appendChild(el("div", "n", String(k[0]))); t.appendChild(el("div", "l", k[1])); kpis.appendChild(t);
     });
@@ -149,20 +216,112 @@
       requestAnimationFrame(function () { f.style.width = (mkCount[m] / maxMk * 100).toFixed(0) + "%"; });
     });
 
-    // Timeline (dated items only)
-    var dated = rows.map(function (r) { return { r: r, t: dayMs(r.date) }; }).filter(function (x) { return x.t !== null && x.t >= WIN_START && x.t <= WIN_END; });
-    var span = WIN_END - WIN_START;
-    var axis = el("div", "axis"); tl.appendChild(axis);
-    dated.forEach(function (x, i) {
-      var p = el("div", "pt"); p.style.left = ((x.t - WIN_START) / span * 100).toFixed(1) + "%";
-      p.style.top = "13px"; p.style.background = COL[x.r.section] || "#888";
-      p.title = fmt(x.t) + " · " + (x.r.headline || "");
-      tl.appendChild(p);
+    // News flow: items per publish day over a rolling 14-day window (Kuala Lumpur date)
+    var days = [];
+    for (var di = 0; di < 14; di++) {
+      var t = WIN_START + di * DAY;
+      days.push({ t: t, items: rows.filter(function (r) { return dayMs(r.date) === t; }) });
+    }
+    var maxD = Math.max(1, Math.max.apply(null, days.map(function (x) { return x.items.length; })));
+    var peak = -1; days.forEach(function (x, i) { if (x.items.length === maxD && peak < 0) peak = i; });
+    var cols = el("div", "cols"), xl = el("div", "xl");
+    days.forEach(function (x, i) {
+      var n = x.items.length;
+      var c = el("div", "col" + (n ? "" : " zero")), cb = el("div", "cb");
+      c.appendChild(cb);
+      var pct = n / maxD * 100;
+      if (n && i === peak) { var cv = el("span", "cv", String(n)); cv.style.bottom = "calc(" + pct.toFixed(1) + "% + 3px)"; c.appendChild(cv); }
+      if (n) { cb.style.height = "0"; requestAnimationFrame(function () { cb.style.height = pct.toFixed(1) + "%"; }); }
+      var lines = x.items.slice(0, 4).map(function (r) { return (SHORT[r.section] || r.section) + " · " + r.market + ": " + (r.headline || ""); });
+      if (n > 4) lines.push("+" + (n - 4) + " more");
+      if (!n) lines.push("Nothing published this day");
+      bindTip(c, fmt(x.t) + " · " + n + (n === 1 ? " item" : " items"), lines);
+      cols.appendChild(c);
+      var d = new Date(x.t).getUTCDate();
+      xl.appendChild(el("span", i === 13 ? "wk" : "", i === 13 ? "Today" : (i === 0 || d === 1 ? fmt(x.t) : String(d))));
     });
-    var s1 = el("div", "edge", "30 Sep"); s1.style.left = "0"; tl.appendChild(s1);
-    var s2 = el("div", "edge", "14 Oct"); s2.style.right = "0"; tl.appendChild(s2);
-    var mid = el("div", "lab", "7 Oct"); mid.style.left = "50%"; mid.style.top = "44px"; tl.appendChild(mid);
-    if (!dated.length) tl.appendChild(el("p", "empty", "No dated items in this window."));
+    tl.appendChild(cols); tl.appendChild(xl);
+    var fresh14 = days.reduce(function (a, x) { return a + x.items.length; }, 0);
+    tl.appendChild(el("p", "note", fresh14 ? fresh14 + " items published in the last 14 days. Hover or tap a bar for its headlines." : "Nothing dated in the last 14 days."));
+
+    // Coverage map: market × section heatmap
+    var hm = document.getElementById("hm"); hm.textContent = "";
+    var HM_MK = MK.concat(["Asia Pacific"]);
+    var cellRows = function (m, s) { return rows.filter(function (r) { return r.market === m && r.section === s; }); };
+    var maxC = 1; HM_MK.forEach(function (m) { ORDER.forEach(function (s) { maxC = Math.max(maxC, cellRows(m, s).length); }); });
+    hm.appendChild(el("div"));
+    ORDER.forEach(function (s) { hm.appendChild(el("div", "hh", SHORT[s])); });
+    HM_MK.forEach(function (m) {
+      hm.appendChild(el("div", "rh", m));
+      ORDER.forEach(function (s) {
+        if (m === "Asia Pacific" && s !== "Creative and AI") { hm.appendChild(el("div", "cell na", "·")); return; }
+        var rs = cellRows(m, s).sort(byDateDesc), n = rs.length;
+        var c;
+        if (!n) c = el("div", "cell gap", "gap");
+        else {
+          var a = 0.2 + 0.8 * (n / maxC);
+          c = el("div", "cell", String(n));
+          c.style.background = "rgba(77,141,255," + a.toFixed(2) + ")";
+          c.style.color = "#fff";
+        }
+        var nf = rs.filter(isFresh).length;
+        bindTip(c, m + " · " + s, n ? [n + (n === 1 ? " item on file" : " items on file"), nf + " from the last 14 days", "Latest: " + (rs[0].headline || "")] : ["Nothing on file yet"]);
+        hm.appendChild(c);
+      });
+    });
+
+    // Freshness: stacked bar of date_status type per market
+    var frlg = document.getElementById("frlg"), fr = document.getElementById("fresh");
+    frlg.textContent = ""; fr.textContent = "";
+    FRESH.forEach(function (f) { var s = el("span"); var i = el("i"); i.style.background = f[1]; s.appendChild(i); s.appendChild(document.createTextNode(f[2])); frlg.appendChild(s); });
+    var frMk = HM_MK.filter(function (m) { return rows.some(function (r) { return r.market === m; }); });
+    var frData = frMk.map(function (m) {
+      var rs = rows.filter(function (r) { return r.market === m; });
+      return { m: m, total: rs.length, parts: FRESH.map(function (f) { return rs.filter(function (r) { return (r.date_status || "").indexOf(f[0]) === 0; }).length; }) };
+    });
+    var maxT = Math.max(1, Math.max.apply(null, frData.map(function (x) { return x.total; })));
+    frData.forEach(function (x) {
+      var b = el("div", "sb");
+      var top = el("div", "top"); top.appendChild(el("span", null, x.m)); top.appendChild(el("b", null, String(x.total))); b.appendChild(top);
+      var stk = el("div", "stk"); stk.style.width = (x.total / maxT * 100).toFixed(1) + "%";
+      FRESH.forEach(function (f, i) {
+        var n = x.parts[i]; if (!n) return;
+        var sg = el("div", "seg2"); sg.style.background = f[1]; sg.style.flex = n + " 1 0";
+        bindTip(sg, x.m + " · " + f[2], [n + " of " + x.total + " items (" + Math.round(n / x.total * 100) + "%)"]);
+        stk.appendChild(sg);
+      });
+      b.appendChild(stk);
+      var lab = FRESH.map(function (f, i) { return x.parts[i] ? x.parts[i] + " " + f[0].toLowerCase().replace("latest ", "") : null; }).filter(Boolean).join(" · ");
+      b.appendChild(el("div", "note", lab));
+      fr.appendChild(b);
+    });
+
+    // KOL reach: horizontal bars on one shared scale
+    var kc = document.getElementById("kolchart"); kc.textContent = "";
+    var UNIT = { K: 1e3, M: 1e6, B: 1e9 };
+    var kolRows = rows.filter(function (r) { return r.section === "Top KOLs"; }).map(function (r) {
+      var h = r.headline || "", m = /^(.*?)\s*·\s*([\d.,]+)\s*([KMB]?)\s*followers/i.exec(h), sc = /^(.*?)\s*·\s*(score\s*[\d.,]+)/i.exec(h);
+      return { r: r, name: m ? m[1] : (sc ? sc[1] : h), val: m ? parseFloat(m[2].replace(/,/g, "")) * (UNIT[(m[3] || "").toUpperCase()] || 1) : null, txt: m ? m[2] + (m[3] || "") : (sc ? sc[2] : "–") };
+    });
+    var maxK = Math.max(1, Math.max.apply(null, kolRows.map(function (k) { return k.val || 0; })));
+    MK.forEach(function (m) {
+      var ks = kolRows.filter(function (k) { return k.r.market === m; }).sort(function (a, b) { return (b.val || 0) - (a.val || 0); });
+      var g = el("div", "kg");
+      var kh = el("div", "kh"); kh.appendChild(el("span", null, m));
+      if (ks.length) kh.appendChild(el("span", null, (ks[0].r.date_status || "").replace(/^Latest ranking,\s*/, "") + " · " + (ks[0].r.source || "")));
+      g.appendChild(kh);
+      if (!ks.length) g.appendChild(el("div", "note", "No ranking found"));
+      ks.forEach(function (k) {
+        var row = el("div", "kr");
+        row.appendChild(el("span", "kn", k.name));
+        var tr = el("div", "kt"), f = el("div", "kf"); tr.appendChild(f); row.appendChild(tr);
+        row.appendChild(el("span", "kv", k.txt));
+        if (k.val) requestAnimationFrame(function () { f.style.width = (k.val / maxK * 100).toFixed(1) + "%"; });
+        bindTip(row, k.name, [k.txt + (k.val ? " followers" : ""), (k.r.source || "") + " · " + (k.r.date_status || "")]);
+        g.appendChild(row);
+      });
+      kc.appendChild(g);
+    });
 
     // Country trend buckets
     var bk = document.getElementById("buckets"); bk.textContent = "";
